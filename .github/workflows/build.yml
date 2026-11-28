@@ -14,7 +14,7 @@ jobs:
   core:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         # We "float" the bug fix so we pick up new ones. This helps since the GitHub CI
         # is set to ensure the actions pass, thus updates are only needed when the
@@ -62,7 +62,7 @@ jobs:
   compile_tests:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         swift: *swift_versions
     name: Swift ${{ matrix.swift }} | Compilation Tests
@@ -149,7 +149,7 @@ jobs:
     runs-on: ubuntu-24.04
     #runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         # "undefined", "scudo" not supported on x86_64.
         sanitizer: ["address", "thread"]
@@ -181,7 +181,7 @@ jobs:
   fuzzing_regressions:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         swiftpm_config: ["debug", "release"]
     container:
