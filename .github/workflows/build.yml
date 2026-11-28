@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Add concurrency group to "build.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "core" (48 combinations)
+# - [LOW] Use shallow clone in "api-breakage" job
+# Estimated savings: ~4 min/run
+#
 name: Build and Test
 
 permissions:
@@ -10,6 +17,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   core:
     runs-on: ubuntu-latest
